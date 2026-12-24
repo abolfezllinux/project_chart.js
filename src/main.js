@@ -1,26 +1,22 @@
 import "./style.css";
 import Chart from "chart.js/auto";
-const canvas = document.querySelector('#my-canvas');
-new Chart(canvas, {
+new Chart(document.querySelector('#my-canvas'), {
     type: "bar",
     data: {
-        labels: ['شهریور', 'بهمن'],
+        labels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"],
         datasets: [
-            { label: 'آماره دو ماه سیستم', data: [1000000000, 10000000000] }
+            { label: 'آماره دو ماه سیستم', data: [90, 130, 170, 190, 210, 250] }
         ]
     },
     options: {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-            y: {
-                beginAtZero: true
-            }
+            y: { beginAtZero: true }
         }
     }
 })
-const canvas_2 = document.querySelector('#my-canvas-2')
-new Chart(canvas_2, {
+new Chart(document.querySelector('#my-canvas-2'), {
     type: 'line',
     data: {
         labels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"],
@@ -33,9 +29,25 @@ new Chart(canvas_2, {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-            y: {
-                beginAtZero: true
-            }
+            y: { beginAtZero: true }
+        }
+    }
+})
+new Chart(document.querySelector('#my-canvas-3'), {
+    type: "doughnut",
+    data: {
+        labels: ['موبایل', 'لپ‌تاپ', 'لوازم جانبی', 'تبلت'],
+        datasets: [
+            { label: 'سهم فروش', data: [40, 30, 20, 10], backgroundColor: ['#2563eb', '#16a34a', '#f59e0b', '#dc2626'] }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "94%",
+        plugins: {
+            title: { display: true, text: "سهم فروش" },
+            legend: { position: "right" }
         }
     }
 })

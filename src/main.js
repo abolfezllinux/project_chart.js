@@ -33,7 +33,7 @@ new Chart(document.querySelector('#my-canvas-2'), {
         }
     }
 })
-new Chart(document.querySelector('#my-canvas-3'), {
+const chart = new Chart(document.querySelector('#my-canvas-3'), {
     type: "doughnut",
     data: {
         labels: ['موبایل', 'لپ‌تاپ', 'لوازم جانبی', 'تبلت'],
@@ -50,4 +50,41 @@ new Chart(document.querySelector('#my-canvas-3'), {
             legend: { position: "right" }
         }
     }
+})
+chart.destroy();
+const addProduct = document.querySelector('#addProduct');
+const removeProduct = document.querySelector('#removeProduct');
+const rebuildChart = document.querySelector('#rebuildChart')
+const chart_updateing = new Chart(document.querySelector('#my-canvas-3'), {
+    type: "doughnut",
+    data: {
+        labels: ['موبایل', 'لپ‌تاپ', 'لوازم جانبی', 'تبلت'],
+        datasets: [
+            { label: 'سهم فروش', data: [40, 30, 20, 10], backgroundColor: ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#eb25d4'] }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "94%",
+        plugins: {
+            title: { display: true, text: "سهم فروش" },
+            legend: { position: "right" }
+        }
+    }
+});
+addProduct.addEventListener('click', () => {
+    // chart_updateing.data.labels[2] = "هنسفری";
+    chart_updateing.data.labels.push("رایانه"); chart_updateing.data.datasets[0].data.push(5);
+    chart_updateing.update();
+})
+removeProduct.addEventListener('click', () => {
+    if (chart_updateing.data.labels.length >= 1) {
+        chart_updateing.data.labels.pop();
+        chart_updateing.data.datasets[0].data.pop();
+        chart_updateing.update();
+    }
+})
+rebuildChart.addEventListener('click', () => {
+    chart_updateing.update();
 })

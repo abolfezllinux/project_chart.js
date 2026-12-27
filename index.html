@@ -10,6 +10,7 @@
 
 <body>
   <div id="app">
+    <p id="benel-error"></p>
     <section class="chart-card">
       <p>نمودار فروش ماهانه</p>
       <div class="chart-container">
@@ -21,10 +22,13 @@
       <div class="chart-card">
         <canvas id="my-canvas-3"></canvas>
       </div>
+      <button id="addProduct">افزودن محصول</button>
+      <button id="removeProduct">حذف محصول</button>
+      <button id="rebuildChart">ساخت مجدد نمودار</button>
     </section>
-    <button id="addProduct">افزودن محصول</button>
-    <button id="removeProduct">حذف محصول</button>
-    <button id="rebuildChart">ساخت مجدد نمودار</button>
+    <div class="chart-card">
+      <canvas id="my-canvasApi"></canvas>
+    </div>
   </div>
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -1,6 +1,6 @@
 import "./style.css";
 import Chart from "chart.js/auto";
-new Chart(document.querySelector('#my-canvas'), {
+let bar = new Chart(document.querySelector('#my-canvas'), {
     type: "bar",
     data: {
         labels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"],
@@ -16,6 +16,7 @@ new Chart(document.querySelector('#my-canvas'), {
         }
     }
 })
+bar.destroy()
 new Chart(document.querySelector('#my-canvas-2'), {
     type: 'line',
     data: {
@@ -60,7 +61,7 @@ const chart_updateing = new Chart(document.querySelector('#my-canvas-3'), {
     data: {
         labels: ['موبایل', 'لپ‌تاپ', 'لوازم جانبی', 'تبلت'],
         datasets: [
-            { label: 'سهم فروش', data: [40, 30, 20, 10], backgroundColor: ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#eb25d4'] }
+            { label: 'سهم فروش', data: [40, 30, 20, 10], borderRadius: 7, backgroundColor: ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#eb25d4'] }
         ]
     },
     options: {
@@ -88,3 +89,39 @@ removeProduct.addEventListener('click', () => {
 rebuildChart.addEventListener('click', () => {
     chart_updateing.update();
 })
+bar = new Chart(document.querySelector('#my-canvas'), {
+    type: "bar",
+    data: {
+        labels: [],
+        datasets: [{ label: "", data: [], borderRadius: 7, borderSkipped: false, backgroundColor: ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#eb25d4'] }],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        // cutout:"94%"
+    }
+})
+const benel = document.querySelector("benel-error");
+const canvasApi = document.querySelector('#my-caveasApi');
+const servise = async () => {
+    try {
+        const url = new URL("https://dummyjson.com/products")
+        const parmas = new URLSearchParams();
+        parmas.append("limit", "6");
+        parmas.append("select", "title");
+        parmas.append("select", "price")
+        url.search = parmas.toString();
+        const responsive = await fetch(url);
+        if (!responsive.ok) {
+            throw new Error(`error code : ${responsive.status}`);
+        }
+        const data = await responsive.json();
+        bar.data.labels = data.products.map(array => array.title);
+        bar.data.datasets[0].data = data.products.map(array => array.price);
+        bar.update();
+    } catch (error) {
+        benel.textContent = `${error}`
+        console.log(error);
+    }
+}
+servise()
